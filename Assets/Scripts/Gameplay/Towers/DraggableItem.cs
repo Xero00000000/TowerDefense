@@ -31,7 +31,7 @@ public class DraggableItem : MonoBehaviour, IPointerDownHandler, IBeginDragHandl
     public void OnDrag(PointerEventData eventData)
     {
         //transform.position = Input.mousePosition;
-        transform.position = new Vector3(Input.mousePosition.x, Input.mousePosition.y, transform.position.z);
+        transform.position = new Vector3(Input.mousePosition.x, Input.mousePosition.y, 0f);
     }
 
     public void OnEndDrag(PointerEventData eventData)

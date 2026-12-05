@@ -6,15 +6,7 @@ using System.Collections.Generic;
 [System.Serializable]
 public class CustomVoidEvent : UnityEvent<Component> { }
 [System.Serializable]
-public class CustomSceneChangeEvent : UnityEvent<Component, SceneField[], SceneField[], object[]> { } //agregar algo para efectos de cambio de escena
-[System.Serializable]
-public class CustomObjectsEvent : UnityEvent<Component, object[]> { }
-[System.Serializable]
-public class CustomIntEvent : UnityEvent<Component, int> { }
-/*[System.Serializable]
-public class CustomPointsEvent : UnityEvent<Component, bool, int> { }
-[System.Serializable]
-public class TurnUpdateEvent : UnityEvent<Component, int[]> { }*/
+public class CustomFloatEvent : UnityEvent<Component, float> { }
 
 public abstract class EventListener : MonoBehaviour
 {

@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[CreateAssetMenu(fileName = "VoidEventChannel", menuName = "ScriptableObjects/EventsChannels/VoidEventChannel")]
 public class VoidEventChannel : EventChannel
 {
     public void Raise(Component sender) //se le suele decir raise, pero siento que "broadcast" seria mas correcto lol
