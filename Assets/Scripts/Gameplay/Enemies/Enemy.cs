@@ -10,6 +10,7 @@ public class Enemy : MonoBehaviour
     public int currentPath = 52;
 
     [SerializeField] private FloatEventChannel _damageChannel;
+    public Transform tF;
 
     public void Awake()
     {
@@ -49,7 +50,6 @@ public class Enemy : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        Debug.Log("D");
         currentHealth -= damage;
         if (currentHealth <= 0)
         {

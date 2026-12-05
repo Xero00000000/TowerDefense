@@ -12,7 +12,6 @@ public class Tower : MonoBehaviour
 
     public void ActTurn(object a)
     {
-        Debug.Log("A");
         if (currentCooldown == 0)
         {
             if (!targetting)
@@ -32,14 +31,12 @@ public class Tower : MonoBehaviour
 
     private void DealAreaDamage()
     {
-        Debug.Log("B");
         List<Enemy> enemiesInRange = EnemiesInRange();
 
         foreach (Enemy enemy in enemiesInRange)
         {
             enemy.TakeDamage(damage);
             currentCooldown = cooldown;
-            Debug.Log("C");
         }
     }
 
@@ -60,25 +57,38 @@ public class Tower : MonoBehaviour
 
     public List<Enemy> EnemiesInRange()
     {
-        Debug.Log("AA");
         List<Enemy> enemiesInRange = new List<Enemy>();
-
         Enemy[] allObjects = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
 
         float maxDistanceSqr = radius * radius;
+        Vector2 towerPos2D = transform.position;
 
         foreach (Enemy obj in allObjects)
         {
-            Debug.Log("BB");
-            float distanceSqr = (obj.transform.position - transform.position).sqrMagnitude;
+            Vector2 enemyPos2D = GetEnemyPosition2D(obj);
+
+            float distanceSqr = (enemyPos2D - towerPos2D).sqrMagnitude;
             if (distanceSqr <= maxDistanceSqr)
             {
-                Debug.Log("CC");
                 enemiesInRange.Add(obj);
             }
         }
 
         return enemiesInRange;
+    }
+
+    private Vector2 GetEnemyPosition2D(Enemy enemy)
+    {
+        Collider2D col2D = enemy.GetComponentInChildren<Collider2D>();
+        if (col2D != null) return col2D.bounds.center;
+
+        Renderer rend = enemy.GetComponentInChildren<Renderer>();
+        if (rend != null) return rend.bounds.center;
+
+        RectTransform[] rects = enemy.GetComponentsInChildren<RectTransform>();
+        if (rects.Length > 1) return rects[1].position;
+
+        return enemy.transform.position;
     }
 
     private void OnDrawGizmosSelected()

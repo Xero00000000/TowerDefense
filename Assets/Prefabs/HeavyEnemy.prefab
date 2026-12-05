@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 6346589298857270981}
   - component: {fileID: 8630858207291195395}
   - component: {fileID: 8423572413790108373}
-  - component: {fileID: 4320449937251527834}
   m_Layer: 5
   m_Name: HeavyEnemy
   m_TagString: Untagged
@@ -97,6 +96,7 @@ MonoBehaviour:
   speed: 1
   currentPath: 52
   _damageChannel: {fileID: 11400000, guid: 96cf304dbd64e464eae225bc1bbe3bd5, type: 2}
+  tF: {fileID: 9090639268452665560}
 --- !u!114 &8423572413790108373
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -125,27 +125,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!135 &4320449937251527834
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3198453694783273982}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 35
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &5927748397844643398
 PrefabInstance:
   m_ObjectHideFlags: 0

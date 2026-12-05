@@ -31,7 +31,16 @@ public class DraggableItem : MonoBehaviour, IPointerDownHandler, IBeginDragHandl
     public void OnDrag(PointerEventData eventData)
     {
         //transform.position = Input.mousePosition;
-        transform.position = new Vector3(Input.mousePosition.x, Input.mousePosition.y, 0f);
+        //transform.position = new Vector3(Input.mousePosition.x, Input.mousePosition.y, 0f);
+        RectTransform rectTransform = transform as RectTransform;
+        if (RectTransformUtility.ScreenPointToWorldPointInRectangle(
+            rectTransform,
+            eventData.position,
+            eventData.pressEventCamera,
+            out Vector3 globalMousePos))
+        {
+            rectTransform.position = globalMousePos;
+        }
     }
 
     public void OnEndDrag(PointerEventData eventData)
